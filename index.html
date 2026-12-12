@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b6e69">
+  <title>Калькулятор треугольников</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand-mark" aria-hidden="true">△</div>
+    <div><h1>Калькулятор треугольников</h1><p>Стороны, углы, площадь и периметр</p></div>
+  </header>
+  <main>
+    <section class="card input-card">
+      <div class="section-title"><span>1</span><div><h2>Исходные данные</h2><p>Заполните любые известные значения</p></div></div>
+      <div class="mode-tabs" role="group" aria-label="Тип треугольника">
+        <button class="mode active" data-mode="any">Любой</button>
+        <button class="mode" data-mode="right">Прямоугольный</button>
+      </div>
+      <label class="unit-selector android-only" id="unitSelector">
+        <span>Единица измерения</span>
+        <select id="unitSelect" aria-label="Единица измерения">
+          <option value="mm">Миллиметры (мм)</option>
+          <option value="cm" selected>Сантиметры (см)</option>
+          <option value="dm">Дециметры (дм)</option>
+          <option value="m">Метры (м)</option>
+          <option value="km">Километры (км)</option>
+        </select>
+      </label>
+      <div class="hint" id="modeHint">Минимум: 3 значения, среди них хотя бы одна сторона.</div>
+      <h3>Стороны</h3>
+      <div class="fields">
+        <label><span><b>a</b> — напротив угла A</span><div class="input-wrap"><input id="sideA" inputmode="decimal" placeholder="Неизвестно"><i class="length-unit">см</i></div></label>
+        <label><span><b>b</b> — напротив угла B</span><div class="input-wrap"><input id="sideB" inputmode="decimal" placeholder="Неизвестно"><i class="length-unit">см</i></div></label>
+        <label><span><b>c</b> — напротив угла C</span><div class="input-wrap"><input id="sideC" inputmode="decimal" placeholder="Неизвестно"><i class="length-unit">см</i></div></label>
+      </div>
+      <h3>Углы</h3>
+      <div class="fields angles">
+        <label><span><b>A</b></span><div class="input-wrap"><input id="angleA" inputmode="decimal" placeholder="Неизвестно"><i>°</i></div></label>
+        <label><span><b>B</b></span><div class="input-wrap"><input id="angleB" inputmode="decimal" placeholder="Неизвестно"><i>°</i></div></label>
+        <label><span><b>C</b></span><div class="input-wrap"><input id="angleC" inputmode="decimal" placeholder="Неизвестно"><i>°</i></div></label>
+      </div>
+      <div class="actions"><button id="clearBtn" class="secondary">Очистить</button><button id="solveBtn" class="primary">Рассчитать</button></div>
+    </section>
+
+    <section class="right-column">
+      <div class="card diagram-card">
+        <div class="section-title"><span>2</span><div><h2>Схема</h2><p id="diagramCaption">Предварительный вид</p></div></div>
+        <canvas id="triangleCanvas" aria-label="Схема треугольника"></canvas>
+        <div class="legend"><span><i class="dot known"></i>задано</span><span><i class="dot calculated"></i>рассчитано</span></div>
+      </div>
+      <div class="card results-card" id="resultsCard">
+        <div class="section-title"><span>3</span><div><h2>Результат</h2><p>Расчёт появится здесь</p></div></div>
+        <div id="message" class="empty-state"><div class="empty-icon">∠</div><p>Введите известные стороны и углы, затем нажмите «Рассчитать».</p></div>
+        <div id="results" class="results hidden"></div>
+      </div>
+    </section>
+  </main>
+  <footer>Все вычисления выполняются на устройстве. Допустима небольшая погрешность округления.</footer>
+  <script src="solver.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
